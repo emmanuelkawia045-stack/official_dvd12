@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayran Online Shop - Premium Electronics Store</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --accent-light: #ff6b6b;
+            --accent-dark: #c0392b;
+            --success: #27ae60;
+            --info: #3498db;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --purple: #9b59b6;
+            --teal: #1abc9c;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            --gradient-primary: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            --gradient-secondary: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --gradient-success: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Marquee Section */
+        .marquee-container {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px 0;
+            font-weight: 600;
+            overflow: hidden;
+            position: relative;
+            z-index: 1001;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .marquee-content {
+            display: flex;
+            animation: marquee 25s linear infinite;
+        }
+        
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            margin: 0 40px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .marquee-item i {
+            margin-right: 10px;
+            color: #ffd700;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo span {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 10px;
+            color: #ffd700;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: #ffd700;
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: #ffd700 !important;
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Slideshow */
+        .hero-slideshow {
+            position: relative;
+            height: 80vh;
+            overflow: hidden;
+            margin-top: 0;
+        }
+        
+        .slideshow-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(44, 62, 80, 0.85), rgba(52, 73, 94, 0.7));
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .slide-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.8);
+            background: linear-gradient(to right, #ffffff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .slide-content p {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .slide-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 3;
+        }
+        
+        .indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .indicator.active {
+            background: #ffd700;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Countdown Timer */
+        .countdown-timer {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 850px;
+            box-shadow: 0 15px 35px rgba(44, 62, 80, 0.2);
+            animation: bounceIn 1s;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .countdown-timer h3 {
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .countdown-box:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+            color: #ffd700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            position: relative;
+            border: none;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+            transform-origin: left;
+        }
+        
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(231, 76, 60, 0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--danger);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 2;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .product-img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s ease-out;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        
+        .product-title {
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .product-card:hover .product-title {
+            color: var(--accent);
+        }
+        
+        .price {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #95a5a6;
+            font-size: 1rem;
+            margin-left: 10px;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            height: 220px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease-out;
+        }
+        
+        .category-card:hover img {
+            transform: scale(1.15);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(44, 62, 80, 0.9), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+        }
+        
+        .category-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            margin-bottom: 25px;
+        }
+        
+        .stat-box {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 20px;
+            color: white;
+        }
+        
+        .stat-content h5 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .session-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .animate-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        /* Floating Elements */
+        .floating {
+            animation: floating 3.5s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        /* Special Offers */
+        .special-offer {
+            background: var(--gradient-primary);
+            border-radius: 25px;
+            padding: 40px;
+            color: white;
+            margin: 50px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2);
+        }
+        
+        .special-offer::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+        }
+        
+        .special-offer::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -100px;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            transition: right 0.4s ease;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 70px 0 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.08);
+            top: -150px;
+            left: -50%;
+            transform: rotate(-5deg);
+        }
+        
+        .footer-heading {
+            color: #ffd700;
+            font-weight: 800;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            font-size: 1.4rem;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: #ffd700;
+            bottom: -12px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        /* Button Styles */
+        .btn-glow {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 35px;
+            font-weight: 700;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-glow:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.4);
+            color: white;
+        }
+        
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-glow:hover::after {
+            left: 100%;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.4s;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+            color: white;
+        }
+        
+        /* Payment Methods */
+        .payment-method-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .payment-method-card:hover {
+            border-color: var(--accent);
+            background: rgba(231, 76, 60, 0.05);
+            transform: translateY(-5px);
+        }
+        
+        .payment-method-card.selected {
+            border-color: var(--accent);
+            background: rgba(231, 76, 60, 0.1);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.1);
+        }
+        
+        /* Google Maps Container */
+        .map-container {
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            margin: 30px 0;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Login/Register Modal */
+        .auth-modal {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Admin Login Button */
+        .admin-login-btn {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            z-index: 999;
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .admin-login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(44, 62, 80, 0.4);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.1rem;
+            }
+            
+            .countdown-value {
+                font-size: 2.2rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .marquee-item {
+                margin: 0 20px;
+                font-size: 0.85rem;
+            }
+            
+            .whatsapp-btn {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .admin-login-btn {
+                bottom: 100px;
+                right: 20px;
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .special-offer {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/255767479501" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Admin Login Button -->
+    <a href="admin-login.html" class="admin-login-btn">
+        <i class="fas fa-lock me-1"></i> Admin Login
+    </a>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="marquee-item">
+                <i class="fas fa-shipping-fast"></i> Free Delivery in Dar es Salaam on Orders Over TZS 50,000
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-tag"></i> End of Year Sale! Up to 50% Off on All Electronics
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-shield-alt"></i> Secure Payments: M-Pesa, Visa, QR Code, Tigo Pesa
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-gift"></i> Buy 2 Get 1 Free on Selected Products
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-clock"></i> Same Day Delivery in Dar es Salaam
+            </div>
+            <div class="marquee-item">
+                <i class="fab fa-whatsapp"></i> WhatsApp Order: +255 767 479 501
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-map-marker-alt"></i> Delivery Across Dar es Salaam
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="container">
+                <a class="navbar-brand logo" href="index.html">
+                    <i class="fas fa-crown logo-icon"></i>
+                    May<span style="color: #ffd700;">ran</span> Shop
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <i class="fas fa-bars text-white fa-lg"></i>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html"><i class="fas fa-shopping-bag me-1"></i> Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#categories"><i class="fas fa-th-large me-1"></i> Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tracking"><i class="fas fa-map-marked-alt me-1"></i> Track Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact"><i class="fas fa-phone-alt me-1"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown" id="userDropdownContainer">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i> <span id="userName">Account</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="dashboard.html"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a></li>
+                                <li><a class="dropdown-item" href="orders.html"><i class="fas fa-shopping-bag me-2"></i> My Orders</a></li>
+                                <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog me-2"></i> Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="loginBtn"><i class="fas fa-sign-in-alt me-2"></i> Login</a></li>
+                                <li><a class="dropdown-item" href="#" id="registerBtn"><i class="fas fa-user-plus me-2"></i> Register</a></li>
+                                <li id="logoutItem" style="display: none;"><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-glow ms-3" href="#" id="cartBtn">
+                                <i class="fas fa-shopping-cart me-2"></i> Cart <span id="cartCount" class="badge bg-warning">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Slideshow -->
+    <section class="hero-slideshow" id="home">
+        <div class="slideshow-container">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="slide-content">
+                    <h1>Welcome to May<span style="color: #ffd700;">ran</span> Online Shop</h1>
+                    <p>Your premier destination for the latest smartphones, electronics, and gadgets in Tanzania. Secure payments, fast delivery, and premium customer service.</p>
+                    <div class="mt-4">
+                        <a href="products.html" class="btn btn-glow btn-lg me-3"><i class="fas fa-shopping-cart me-2"></i> Shop Now</a>
+                        <a href="#categories" class="btn btn-outline-light btn-lg"><i class="fas fa-th-large me-2"></i> Browse Categories</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="slide-content">
+                    <h1>Premium Smartphones</h1>
+                    <p>Latest smartphones with advanced features, high-resolution cameras, and 5G connectivity at unbeatable prices in Dar es Salaam.</p>
+                    <div class="mt-4">
+                        <a href="products.html?category=smartphones" class="btn btn-glow btn-lg me-3"><i class="fas fa-mobile-alt me-2"></i> View Phones</a>
+                        <a href="dashboard.html" class="btn btn-outline-light btn-lg"><i class="fas fa-tachometer-alt me-2"></i> My Dashboard</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="slide-content">
+                    <h1>Mega Year End Sale!</h1>
+                    <p>Massive discounts on all electronics! Up to 50% off on smartphones, TVs, headphones, laptops, and smartwatches. Limited time only!</p>
+                    <div class="mt-4">
+                        <a href="#special-offers" class="btn btn-glow btn-lg me-3"><i class="fas fa-gift me-2"></i> View Offers</a>
+                        <a href="products.html" class="btn btn-outline-light btn-lg"><i class="fas fa-store me-2"></i> Shop All</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="slide-content">
+                    <h1>Premium Electronics</h1>
+                    <p>Experience immersive sound with premium headphones, crystal-clear visuals with 4K TVs, and smart living with our latest gadgets.</p>
+                    <div class="mt-4">
+                        <a href="products.html?category=electronics" class="btn btn-glow btn-lg me-3"><i class="fas fa-headphones me-2"></i> Shop Electronics</a>
+                        <a href="#tracking" class="btn btn-outline-light btn-lg"><i class="fas fa-shipping-fast me-2"></i> Track Delivery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-indicators">
+            <div class="indicator active" data-index="0"></div>
+            <div class="indicator" data-index="1"></div>
+            <div class="indicator" data-index="2"></div>
+            <div class="indicator" data-index="3"></div>
+        </div>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section class="py-5">
+        <div class="container">
+            <div class="countdown-timer text-center">
+                <h3><i class="fas fa-fire me-2"></i> YEAR END SALE ENDS IN:</h3>
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="countdown-box">
+                            <span class="countdown-value" id="days">00</span>
+                            <span class="countdown-label">DAYS</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="countdown-box">
+                            <span class="countdown-value" id="hours">00</span>
+                            <span class="countdown-label">HOURS</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="countdown-box">
+                            <span class="countdown-value" id="minutes">00</span>
+                            <span class="countdown-label">MINUTES</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="countdown-box">
+                            <span class="countdown-value" id="seconds">00</span>
+                            <span class="countdown-label">SECONDS</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-3 fs-5">Hurry! Limited stock available at these amazing prices. Don't miss out!</p>
+                <a href="products.html" class="btn btn-glow px-5 mt-2">SHOP NOW <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5 bg-light" id="categories">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Shop By Category</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <a href="products.html?category=smartphones" class="text-decoration-none">
+                        <div class="category-card">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smartphones">
+                            <div class="category-overlay">
+                                <h4 class="category-title"><i class="fas fa-mobile-alt me-2"></i> Smartphones</h4>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <a href="products.html?category=laptops" class="text-decoration-none">
+                        <div class="category-card">
+                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Laptops">
+                            <div class="category-overlay">
+                                <h4 class="category-title"><i class="fas fa-laptop me-2"></i> Laptops</h4>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <a href="products.html?category=tvs" class="text-decoration-none">
+                        <div class="category-card">
+                            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="TVs">
+                            <div class="category-overlay">
+                                <h4 class="category-title"><i class="fas fa-tv me-2"></i> Smart TVs</h4>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <a href="products.html?category=headphones" class="text-decoration-none">
+                        <div class="category-card">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Headphones">
+                            <div class="category-overlay">
+                                <h4 class="category-title"><i class="fas fa-headphones me-2"></i> Headphones</h4>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-5" id="products-section">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Featured Products</h2>
+            <div class="row" id="featuredProducts">
+                <!-- Products will be loaded dynamically -->
+            </div>
+            <div class="text-center mt-5 animate-on-scroll">
+                <a href="products.html" class="btn btn-glow btn-lg">
+                    <i class="fas fa-store me-2"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="py-5" id="special-offers">
+        <div class="container">
+            <div class="special-offer">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-3">MEGA YEAR END SALE!</h2>
+                        <p class="mb-4 fs-5">Get massive discounts on all electronics. Limited time offer! Shop now and save big on your favorite gadgets. Free delivery in Dar es Salaam for orders above TZS 50,000.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="products.html" class="btn btn-light btn-lg">
+                                <i class="fas fa-shopping-cart me-2"></i> Shop Now
+                            </a>
+                            <a href="https://wa.me/255767479501" class="btn btn-outline-light btn-lg" target="_blank">
+                                <i class="fab fa-whatsapp me-2"></i> WhatsApp Order
+                            </a>
+                            <a href="dashboard.html" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-tachometer-alt me-2"></i> My Dashboard
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="floating">
+                            <h1 class="display-1 fw-bold">50%</h1>
+                            <h4 class="fw-bold">OFF</h4>
+                            <p class="mt-3">On Selected Items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Tracking -->
+    <section class="py-5 bg-light" id="tracking">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Track Your Order</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 animate-on-scroll">
+                    <div class="dashboard-card">
+                        <h4 class="mb-4"><i class="fas fa-map-marked-alt me-2"></i> Order Tracking</h4>
+                        <div class="mb-4">
+                            <label for="orderNumber" class="form-label fw-bold">Enter Order Number:</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control form-control-lg" id="orderNumber" placeholder="e.g., ORD-2023-00125">
+                                <button class="btn btn-glow" type="button" id="trackOrderBtn">
+                                    <i class="fas fa-search me-2"></i> Track
+                                </button>
+                            </div>
+                        </div>
+                        <div id="trackingResult" class="mt-4">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Enter your order number to track delivery status
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5><i class="fas fa-shipping-fast me-2"></i> Delivery Information</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Same day delivery in Dar es Salaam</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Free delivery for orders above TZS 50,000</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Real-time tracking available</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Contact delivery agent directly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4 animate-on-scroll">
+                    <div class="dashboard-card">
+                        <h4 class="mb-4"><i class="fas fa-map-marker-alt me-2"></i> Delivery Coverage Map</h4>
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
+                        <div class="mt-4">
+                            <h5>Delivery Areas in Dar es Salaam:</h5>
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <ul>
+                                        <li><i class="fas fa-map-pin text-primary me-2"></i> City Center</li>
+                                        <li><i class="fas fa-map-pin text-primary me-2"></i> Kinondoni</li>
+                                        <li><i class="fas fa-map-pin text-primary me-2"></i> Ilala</li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <ul>
+                                        <li><i class="fas fa-map-pin text-primary me-2"></i> Temeke</li>
+                                        <li><i class="fas fa-map-pin text-primary me-2"></i> Ubungo</li>
+                                        <li><i class="fas fa-map-pin text-primary me-2"></i> Kigamboni</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <p class="mt-3"><small><i class="fas fa-clock me-1"></i> Same day delivery for orders before 2 PM</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="py-5" id="payment-methods">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Secure Payment Methods</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <div class="payment-method-card">
+                        <div class="display-1 mb-3 text-primary">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h5>M-Pesa</h5>
+                        <p class="text-muted">Instant mobile payments</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <div class="payment-method-card">
+                        <div class="display-1 mb-3 text-info">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <h5>Visa/MasterCard</h5>
+                        <p class="text-muted">Secure card payments</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <div class="payment-method-card">
+                        <div class="display-1 mb-3 text-success">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h5>QR Code</h5>
+                        <p class="text-muted">Scan & pay instantly</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4 animate-on-scroll">
+                    <div class="payment-method-card">
+                        <div class="display-1 mb-3 text-warning">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h5>Tigo Pesa</h5>
+                        <p class="text-muted">Mobile money payments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 animate-on-scroll">
+                <p class="lead">All transactions are encrypted and secure. We never store your payment details.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="dashboard-card">
+                        <h4 class="mb-4"><i class="fas fa-headset me-2"></i> Customer Support</h4>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-phone-alt text-primary me-2"></i> Phone Support</h5>
+                            <p class="ms-4">+255 767 479 501 (WhatsApp)</p>
+                            <p class="ms-4">+255 767 479 502 (Voice Calls)</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-envelope text-primary me-2"></i> Email</h5>
+                            <p class="ms-4">info@mayranshop.co.tz</p>
+                            <p class="ms-4">support@mayranshop.co.tz</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-clock text-primary me-2"></i> Business Hours</h5>
+                            <p class="ms-4">Monday - Saturday: 8:00 AM - 9:00 PM</p>
+                            <p class="ms-4">Sunday: 10:00 AM - 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="dashboard-card">
+                        <h4 class="mb-4"><i class="fas fa-map-marker-alt me-2"></i> Our Location</h4>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-building text-primary me-2"></i> Main Office</h5>
+                            <p class="ms-4">Dar es Salaam, Tanzania</p>
+                            <p class="ms-4">P.O. Box 12345</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-warehouse text-primary me-2"></i> Warehouse</h5>
+                            <p class="ms-4">Kinondoni Industrial Area</p>
+                            <p class="ms-4">Dar es Salaam</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-truck text-primary me-2"></i> Delivery Coverage</h5>
+                            <p class="ms-4">All areas in Dar es Salaam</p>
+                            <p class="ms-4">Major cities across Tanzania</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="dashboard-card">
+                        <h4 class="mb-4"><i class="fab fa-whatsapp me-2"></i> Quick WhatsApp Order</h4>
+                        <p class="mb-4">For instant support, order placement, or inquiries, contact us directly on WhatsApp. We respond within minutes during business hours.</p>
+                        <div class="text-center">
+                            <a href="https://wa.me/255767479501?text=Hello%20Mayran%20Shop,%20I%20would%20like%20to%20place%20an%20order" 
+                               class="btn btn-success btn-lg w-100" target="_blank">
+                                <i class="fab fa-whatsapp me-2"></i> Chat on WhatsApp
+                            </a>
+                            <p class="mt-3 text-muted"><i class="fas fa-bolt me-1"></i> Average response time: 5 minutes</p>
+                        </div>
+                        <div class="mt-4">
+                            <h5><i class="fas fa-bullhorn me-2"></i> Social Media</h5>
+                            <div class="d-flex gap-3 mt-3">
+                                <a href="#" class="btn btn-outline-primary"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="btn btn-outline-info"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="btn btn-outline-danger"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="btn btn-outline-success"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4><i class="fas fa-shopping-cart me-2"></i> Your Shopping Cart</h4>
+                <button class="btn btn-sm btn-outline-danger" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cartItems">
+                <p class="text-center py-5" id="emptyCartMsg">
+                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i><br>
+                    Your cart is empty
+                </p>
+            </div>
+            
+            <div class="mt-4 d-none" id="cartTotalSection">
+                <hr>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">Subtotal:</h5>
+                    <h5 class="mb-0" id="cartSubtotal">TZS 0</h5>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Delivery:</span>
+                    <span id="deliveryFee">TZS 0</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5>Total:</h5>
+                    <h4 class="text-accent" id="cartTotal">TZS 0</h4>
+                </div>
+                
+                <div class="mt-4">
+                    <h6 class="mb-3"><i class="fas fa-credit-card me-2"></i> Select Payment Method:</h6>
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <div class="payment-method-card small text-center" data-method="mpesa">
+                                <i class="fas fa-mobile-alt fa-2x mb-2"></i>
+                                <div>M-Pesa</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="payment-method-card small text-center" data-method="visa">
+                                <i class="fab fa-cc-visa fa-2x mb-2"></i>
+                                <div>Visa Card</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="payment-method-card small text-center" data-method="qrcode">
+                                <i class="fas fa-qrcode fa-2x mb-2"></i>
+                                <div>QR Code</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="payment-method-card small text-center" data-method="tigopesa">
+                                <i class="fas fa-money-bill-wave fa-2x mb-2"></i>
+                                <div>Tigo Pesa</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" id="selectedPaymentMethod" value="mpesa">
+                    
+                    <button class="btn btn-glow w-100 mb-3 py-3" id="checkoutBtn">
+                        <i class="fas fa-lock me-2"></i> Proceed to Secure Checkout
+                    </button>
+                    <button class="btn btn-outline-secondary w-100" id="clearCartBtn">
+                        <i class="fas fa-trash me-2"></i> Clear Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade auth-modal" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content auth-card">
+                <div class="modal-header border-0">
+                    <h3 class="modal-title">Login to <span style="color: #e74c3c;">Mayran</span> Shop</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-4">
+                            <label for="loginEmail" class="form-label fw-bold">Email Address</label>
+                            <input type="email" class="form-control form-control-lg" id="loginEmail" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="loginPassword" class="form-label fw-bold">Password</label>
+                            <input type="password" class="form-control form-control-lg" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#" class="text-decoration-none">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-glow w-100 py-3 fs-5">
+                            <i class="fas fa-sign-in-alt me-2"></i> Login
+                        </button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <p>Don't have an account? <a href="#" class="text-decoration-none fw-bold" id="showRegister">Register here</a></p>
+                    </div>
+                    <div class="text-center mt-4">
+                        <p class="text-muted">Or login with:</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-outline-primary">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button class="btn btn-outline-primary">
+                                <i class="fab fa-facebook-f"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade auth-modal" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content auth-card">
+                <div class="modal-header border-0">
+                    <h3 class="modal-title">Create Account</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="regFirstName" class="form-label fw-bold">First Name</label>
+                                <input type="text" class="form-control" id="regFirstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="regLastName" class="form-label fw-bold">Last Name</label>
+                                <input type="text" class="form-control" id="regLastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label fw-bold">Email Address</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label fw-bold">Phone Number</label>
+                            <input type="tel" class="form-control" id="regPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regAddress" class="form-label fw-bold">Delivery Address</label>
+                            <textarea class="form-control" id="regAddress" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regArea" class="form-label fw-bold">Area in Dar es Salaam</label>
+                            <select class="form-select" id="regArea" required>
+                                <option value="">Select your area</option>
+                                <option value="city_center">City Center</option>
+                                <option value="kinondoni">Kinondoni</option>
+                                <option value="ilala">Ilala</option>
+                                <option value="temeke">Temeke</option>
+                                <option value="ubungo">Ubungo</option>
+                                <option value="kigamboni">Kigamboni</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label fw-bold">Password</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="confirmPassword" class="form-label fw-bold">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-glow w-100 py-3">
+                            <i class="fas fa-user-plus me-2"></i> Create Account
+                        </button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <p>Already have an account? <a href="#" class="text-decoration-none fw-bold" id="showLogin">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Processing Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content auth-card">
+                <div class="modal-header border-0">
+                    <h3 class="modal-title"><i class="fas fa-lock me-2"></i> Secure Payment</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="paymentProcessing">
+                        <div class="text-center mb-4">
+                            <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <h4 class="mt-4">Processing Payment...</h4>
+                            <p class="text-muted">Please wait while we process your payment</p>
+                        </div>
+                    </div>
+                    <div id="paymentSuccess" style="display: none;">
+                        <div class="text-center mb-4">
+                            <div class="display-1 text-success mb-3">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h4>Payment Successful!</h4>
+                            <p class="text-muted">Your order has been placed successfully</p>
+                            <div class="mt-4">
+                                <p><strong>Order ID:</strong> <span id="successOrderId"></span></p>
+                                <p><strong>Total Amount:</strong> <span id="successOrderAmount"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="paymentFailed" style="display: none;">
+                        <div class="text-center mb-4">
+                            <div class="display-1 text-danger mb-3">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <h4>Payment Failed</h4>
+                            <p class="text-muted" id="paymentErrorMsg"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-heading">May<span>ran</span> Online Shop</h5>
+                    <p class="mb-4">Your trusted online store for the latest electronics and smart devices in Tanzania. We bring technology to your doorstep with secure payments and fast delivery across Dar es Salaam.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="https://wa.me/255767479501" class="text-white" target="_blank"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none"><i class="fas fa-chevron-right me-2"></i> Home</a></li>
+                        <li class="mb-2"><a href="products.html" class="text-white text-decoration-none"><i class="fas fa-chevron-right me-2"></i> Products</a></li>
+                        <li class="mb-2"><a href="dashboard.html" class="text-white text-decoration-none"><i class="fas fa-chevron-right me-2"></i> Dashboard</a></li>
+                        <li class="mb-2"><a href="orders.html" class="text-white text-decoration-none"><i class="fas fa-chevron-right me-2"></i> My Orders</a></li>
+                        <li class="mb-2"><a href="#tracking" class="text-white text-decoration-none"><i class="fas fa-chevron-right me-2"></i> Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Payment Methods</h5>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-light text-dark p-2"><i class="fas fa-mobile-alt me-1"></i> M-Pesa</span>
+                        <span class="badge bg-light text-dark p-2"><i class="fab fa-cc-visa me-1"></i> Visa</span>
+                        <span class="badge bg-light text-dark p-2"><i class="fas fa-qrcode me-1"></i> QR Code</span>
+                        <span class="badge bg-light text-dark p-2"><i class="fas fa-money-bill-wave me-1"></i> Tigo Pesa</span>
+                    </div>
+                    <div class="mt-3">
+                        <h6><i class="fas fa-truck me-2"></i> Delivery Areas</h6>
+                        <p class="small mb-0">Dar es Salaam • Kinondoni • Ilala • Temeke • Ubungo • Kigamboni</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p class="mb-3">Subscribe to get updates on new products and exclusive offers.</p>
+                    <div class="input-group mt-3">
+                        <input type="email" class="form-control" placeholder="Your email" id="newsletterEmail">
+                        <button class="btn btn-glow" type="button" id="subscribeBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h6><i class="fas fa-headset me-2"></i> Need Help?</h6>
+                        <p class="mb-1">WhatsApp: +255 767 479 501</p>
+                        <p class="mb-0">Email: support@mayranshop.co.tz</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-50">
+            <div class="text-center pt-3">
+                <p class="mb-2">&copy; 2023 May<span style="color: #ffd700;">ran</span> Online Shop. All rights reserved.</p>
+                <p class="small mb-0"><i class="fas fa-map-marker-alt me-1"></i> Dar es Salaam, Tanzania | <i class="fab fa-whatsapp me-1"></i> +255 767 479 501 | <i class="fas fa-envelope me-1"></i> info@mayranshop.co.tz</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script>
+        // =====================
+        // SYSTEM VARIABLES
+        // =====================
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let products = JSON.parse(localStorage.getItem('products')) || [
+            {
+                id: 1,
+                name: "Samsung Galaxy S23 Ultra",
+                price: 1850000,
+                oldPrice: 2100000,
+                category: "smartphones",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Latest Samsung flagship with 200MP camera, 12GB RAM, 512GB storage",
+                discount: 12,
+                stock: 15,
+                rating: 4.8
+            },
+            {
+                id: 2,
+                name: "Apple iPhone 15 Pro Max",
+                price: 2450000,
+                oldPrice: 2800000,
+                category: "smartphones",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Apple's latest flagship with A17 Pro chip, 48MP camera",
+                discount: 15,
+                stock: 8,
+                rating: 4.9
+            },
+            {
+                id: 3,
+                name: "MacBook Pro 16-inch M2",
+                price: 4250000,
+                oldPrice: 4800000,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Apple M2 chip, 16GB RAM, 1TB SSD, Retina display",
+                discount: 11,
+                stock: 6,
+                rating: 4.7
+            },
+            {
+                id: 4,
+                name: "Sony 65-inch 4K Smart TV",
+                price: 1850000,
+                oldPrice: 2250000,
+                category: "tvs",
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "65-inch 4K UHD Smart Android TV with Dolby Vision",
+                discount: 18,
+                stock: 12,
+                rating: 4.6
+            },
+            {
+                id: 5,
+                name: "Sony WH-1000XM5 Headphones",
+                price: 650000,
+                oldPrice: 850000,
+                category: "headphones",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Industry-leading noise cancellation, 30-hour battery",
+                discount: 24,
+                stock: 25,
+                rating: 4.8
+            },
+            {
+                id: 6,
+                name: "Apple Watch Series 9",
+                price: 950000,
+                oldPrice: 1150000,
+                category: "smartwatches",
+                image: "https://images.unsplash.com/photo-1434493650001-5d43a6fea0a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Latest Apple Watch with always-on display, ECG",
+                discount: 17,
+                stock: 18,
+                rating: 4.7
+            },
+            {
+                id: 7,
+                name: "DJI Mavic 3 Pro Drone",
+                price: 3850000,
+                oldPrice: 4500000,
+                category: "drones",
+                image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Professional drone with Hasselblad camera, 46min flight",
+                discount: 14,
+                stock: 4,
+                rating: 4.9
+            },
+            {
+                id: 8,
+                name: "PlayStation 5 Pro Bundle",
+                price: 1850000,
+                oldPrice: 2250000,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "PS5 Pro with 2TB SSD, 2 controllers, 3 games",
+                discount: 18,
+                stock: 9,
+                rating: 4.8
+            }
+        ];
+
+        // =====================
+        // DOM ELEMENTS
+        // =====================
+        const cartBtn = document.getElementById('cartBtn');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCartBtn = document.getElementById('closeCart');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartSubtotal = document.getElementById('cartSubtotal');
+        const deliveryFee = document.getElementById('deliveryFee');
+        const cartTotalSection = document.getElementById('cartTotalSection');
+        const emptyCartMsg = document.getElementById('emptyCartMsg');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const featuredProducts = document.getElementById('featuredProducts');
+        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+        const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+        const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userName = document.getElementById('userName');
+        const logoutItem = document.getElementById('logoutItem');
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const trackOrderBtn = document.getElementById('trackOrderBtn');
+        const trackingResult = document.getElementById('trackingResult');
+        const orderNumber = document.getElementById('orderNumber');
+        const selectedPaymentMethod = document.getElementById('selectedPaymentMethod');
+
+        // =====================
+        // INITIALIZATION
+        // =====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initSlideshow();
+            initCountdown();
+            initAnimations();
+            updateCartCount();
+            updateCartDisplay();
+            loadFeaturedProducts();
+            checkUserStatus();
+            initPaymentMethodSelection();
+            initGoogleMaps();
+            initSmoothScrolling();
+        });
+
+        // =====================
+        // GOOGLE MAPS INITIALIZATION
+        // =====================
+        function initGoogleMaps() {
+            const mapElement = document.getElementById('map');
+            if (mapElement) {
+                mapElement.innerHTML = `
+                    <div style="width:100%;height:100%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:#666;">
+                        <div class="text-center p-4">
+                            <i class="fas fa-map-marked-alt fa-3x mb-3"></i>
+                            <h5>Dar es Salaam Delivery Map</h5>
+                            <p class="mb-2">City Center, Kinondoni, Ilala</p>
+                            <p>Temeke, Ubungo, Kigamboni</p>
+                            <small class="text-muted">Live tracking available for active deliveries</small>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // =====================
+        // SMOOTH SCROLLING
+        // =====================
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // =====================
+        // SLIDESHOW FUNCTIONS
+        // =====================
+        function initSlideshow() {
+            let currentSlide = 0;
+            const slideInterval = 5000;
+            
+            const showSlide = (index) => {
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            };
+            
+            const nextSlide = () => {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            };
+            
+            let slideshowInterval = setInterval(nextSlide, slideInterval);
+            
+            const slideshowContainer = document.querySelector('.slideshow-container');
+            slideshowContainer.addEventListener('mouseenter', () => {
+                clearInterval(slideshowInterval);
+            });
+            
+            slideshowContainer.addEventListener('mouseleave', () => {
+                slideshowInterval = setInterval(nextSlide, slideInterval);
+            });
+            
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    clearInterval(slideshowInterval);
+                    showSlide(index);
+                    slideshowInterval = setInterval(nextSlide, slideInterval);
+                });
+            });
+            
+            showSlide(0);
+        }
+
+        // =====================
+        // COUNTDOWN FUNCTIONS
+        // =====================
+        function initCountdown() {
+            const countdownDate = new Date('Dec 31, 2023 23:59:59').getTime();
+            
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const timeLeft = countdownDate - now;
+                
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                daysElement.textContent = days.toString().padStart(2, '0');
+                hoursElement.textContent = hours.toString().padStart(2, '0');
+                minutesElement.textContent = minutes.toString().padStart(2, '0');
+                secondsElement.textContent = seconds.toString().padStart(2, '0');
+                
+                if (timeLeft < 0) {
+                    clearInterval(countdownInterval);
+                    daysElement.textContent = '00';
+                    hoursElement.textContent = '00';
+                    minutesElement.textContent = '00';
+                    secondsElement.textContent = '00';
+                }
+            };
+            
+            const countdownInterval = setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+
+        // =====================
+        // ANIMATION FUNCTIONS
+        // =====================
+        function initAnimations() {
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', animateOnScroll);
+            window.addEventListener('load', animateOnScroll);
+            animateOnScroll();
+        }
+
+        // =====================
+        // PRODUCT FUNCTIONS
+        // =====================
+        function loadFeaturedProducts() {
+            featuredProducts.innerHTML = '';
+            const featured = products.slice(0, 4);
+            
+            if (featured.length === 0) {
+                featuredProducts.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-box fa-3x text-muted mb-3"></i>
+                        <p class="lead">No featured products available</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            featured.forEach(product => {
+                const productCard = `
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="product-card">
+                            ${product.discount ? `<div class="product-badge">-${product.discount}%</div>` : ''}
+                            <img src="${product.image}" class="product-img" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Product+Image'">
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="product-title">${product.name}</h5>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <span class="ms-1">${product.rating}</span>
+                                    </div>
+                                </div>
+                                <p class="text-muted small mb-3">${product.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="price">TZS ${product.price.toLocaleString()}</span>
+                                        ${product.oldPrice ? `<span class="old-price">TZS ${product.oldPrice.toLocaleString()}</span>` : ''}
+                                    </div>
+                                    <button class="btn btn-sm btn-glow add-to-cart" 
+                                            data-id="${product.id}"
+                                            data-name="${product.name}"
+                                            data-price="${product.price}"
+                                            data-image="${product.image}">
+                                        <i class="fas fa-cart-plus me-1"></i> Add
+                                    </button>
+                                </div>
+                                <div class="mt-2 small text-muted">
+                                    <i class="fas fa-box me-1"></i> Stock: ${product.stock} units
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                featuredProducts.innerHTML += productCard;
+            });
+            
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    const productName = this.getAttribute('data-name');
+                    const productPrice = this.getAttribute('data-price');
+                    const productImage = this.getAttribute('data-image');
+                    addToCart(productId, productName, productPrice, productImage);
+                });
+            });
+        }
+
+        // =====================
+        // CART FUNCTIONS
+        // =====================
+        function addToCart(productId, productName, productPrice, productImage) {
+            const existingItem = cart.find(item => item.id == productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity < 10) {
+                    existingItem.quantity += 1;
+                } else {
+                    showNotification('Maximum quantity reached for this item (10)');
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: parseInt(productPrice),
+                    image: productImage,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            showNotification(`${productName} added to cart!`);
+            
+            const button = event.target.closest('.add-to-cart');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Added';
+            button.classList.remove('btn-glow');
+            button.classList.add('btn-success');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('btn-success');
+                button.classList.add('btn-glow');
+            }, 1500);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMsg.classList.remove('d-none');
+                cartTotalSection.classList.add('d-none');
+                return;
+            }
+            
+            emptyCartMsg.classList.add('d-none');
+            cartTotalSection.classList.remove('d-none');
+            
+            let subtotal = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'd-flex justify-content-between align-items-center mb-3 pb-3 border-bottom';
+                cartItem.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <img src="${item.image}" class="rounded" style="width: 60px; height: 60px; object-fit: cover;" alt="${item.name}" onerror="this.src='https://via.placeholder.com/60x60?text=Image'">
+                        <div class="ms-3">
+                            <h6 class="mb-1" style="font-size: 0.9rem;">${item.name}</h6>
+                            <p class="mb-0 text-muted" style="font-size: 0.85rem;">TZS ${item.price.toLocaleString()} x ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="d-flex align-items-center me-3">
+                            <button class="btn btn-sm btn-outline-secondary decrease-quantity" data-index="${index}">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="mx-2" style="min-width: 20px; text-align: center;">${item.quantity}</span>
+                            <button class="btn btn-sm btn-outline-secondary increase-quantity" data-index="${index}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger remove-item" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            const delivery = subtotal > 50000 ? 0 : 5000;
+            const total = subtotal + delivery;
+            
+            cartSubtotal.textContent = `TZS ${subtotal.toLocaleString()}`;
+            deliveryFee.textContent = delivery === 0 ? 'FREE' : `TZS ${delivery.toLocaleString()}`;
+            cartTotal.textContent = `TZS ${total.toLocaleString()}`;
+            
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    changeQuantity(index, -1);
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    changeQuantity(index, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    removeFromCart(index);
+                });
+            });
+        }
+
+        function changeQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            } else if (cart[index].quantity > 10) {
+                cart[index].quantity = 10;
+                showNotification('Maximum quantity per item is 10');
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function removeFromCart(index) {
+            const productName = cart[index].name;
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            showNotification(`${productName} removed from cart!`);
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                showNotification('Cart is already empty!');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+                showNotification('Cart cleared!');
+            }
+        }
+
+        // =====================
+        // USER FUNCTIONS
+        // =====================
+        function checkUserStatus() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                const user = users.find(u => u.email === currentUser.email);
+                if (user) {
+                    userName.textContent = user.firstName || user.name.split(' ')[0] || 'Account';
+                    logoutItem.style.display = 'block';
+                    document.querySelectorAll('#loginBtn, #registerBtn').forEach(btn => {
+                        btn.parentElement.style.display = 'none';
+                    });
+                    
+                    // Track user activity
+                    trackUserActivity(currentUser.id);
+                    return;
+                }
+            }
+            
+            userName.textContent = 'Account';
+            logoutItem.style.display = 'none';
+            document.querySelectorAll('#loginBtn, #registerBtn').forEach(btn => {
+                btn.parentElement.style.display = 'block';
+            });
+        }
+
+        // =====================
+        // USER ACTIVITY TRACKING
+        // =====================
+        function trackUserActivity(userId) {
+            let userActivities = JSON.parse(localStorage.getItem('userActivities')) || {};
+            
+            if (!userActivities[userId]) {
+                userActivities[userId] = {
+                    loginCount: 0,
+                    totalTimeSpent: 0,
+                    lastLogin: null,
+                    currentSession: null,
+                    sessions: []
+                };
+            }
+            
+            const sessionStart = Date.now();
+            userActivities[userId].loginCount++;
+            userActivities[userId].lastLogin = new Date().toISOString();
+            userActivities[userId].currentSession = sessionStart;
+            
+            localStorage.setItem('userActivities', JSON.stringify(userActivities));
+            
+            // Track activity time
+            let lastActive = Date.now();
+            
+            const activityEvents = ['mousemove', 'keypress', 'click', 'scroll', 'touchstart'];
+            activityEvents.forEach(event => {
+                document.addEventListener(event, function() {
+                    lastActive = Date.now();
+                });
+            });
+            
+            // Update time spent every minute
+            const activityInterval = setInterval(() => {
+                const now = Date.now();
+                const timeSinceLastActive = now - lastActive;
+                
+                if (timeSinceLastActive < 2 * 60 * 1000) {
+                    let activities = JSON.parse(localStorage.getItem('userActivities'));
+                    if (activities && activities[userId]) {
+                        activities[userId].totalTimeSpent = (activities[userId].totalTimeSpent || 0) + 60000;
+                        localStorage.setItem('userActivities', JSON.stringify(activities));
+                    }
+                }
+            }, 60000);
+            
+            // Save session when leaving
+            window.addEventListener('beforeunload', function() {
+                if (userActivities[userId] && userActivities[userId].currentSession) {
+                    const sessionDuration = Date.now() - userActivities[userId].currentSession;
+                    
+                    userActivities[userId].sessions = userActivities[userId].sessions || [];
+                    userActivities[userId].sessions.push({
+                        loginTime: new Date(userActivities[userId].currentSession).toISOString(),
+                        logoutTime: new Date().toISOString(),
+                        duration: sessionDuration
+                    });
+                    
+                    if (userActivities[userId].sessions.length > 20) {
+                        userActivities[userId].sessions = userActivities[userId].sessions.slice(-20);
+                    }
+                    
+                    userActivities[userId].totalTimeSpent = (userActivities[userId].totalTimeSpent || 0) + sessionDuration;
+                    userActivities[userId].currentSession = null;
+                    
+                    localStorage.setItem('userActivities', JSON.stringify(userActivities));
+                }
+                
+                clearInterval(activityInterval);
+            });
+        }
+
+        // =====================
+        // PAYMENT METHOD SELECTION
+        // =====================
+        function initPaymentMethodSelection() {
+            document.querySelectorAll('.payment-method-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-method-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    const method = this.getAttribute('data-method');
+                    selectedPaymentMethod.value = method;
+                });
+            });
+        }
+
+        // =====================
+        // NOTIFICATION FUNCTION
+        // =====================
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'position-fixed top-0 end-0 p-3';
+            notification.style.zIndex = '1100';
+            
+            const bgColor = type === 'success' ? 'bg-success' : type === 'error' ? 'bg-danger' : 'bg-info';
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-times-circle' : 'fa-info-circle';
+            
+            notification.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-header ${bgColor} text-white">
+                        <i class="fas ${icon} me-2"></i>
+                        <strong class="me-auto">${type === 'success' ? 'Success' : type === 'error' ? 'Error' : 'Info'}</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // =====================
+        // ORDER TRACKING
+        // =====================
+        trackOrderBtn?.addEventListener('click', function() {
+            const orderId = orderNumber.value.trim();
+            if (!orderId) {
+                trackingResult.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Please enter an order number
+                    </div>
+                `;
+                return;
+            }
+            
+            trackingResult.innerHTML = `
+                <div class="alert alert-info">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-search me-2"></i>
+                            Searching for order: <strong>${orderId}</strong>
+                        </div>
+                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                const order = orders.find(o => o.id === orderId);
+                
+                if (order) {
+                    const statuses = {
+                        'processing': 'Processing',
+                        'shipped': 'Shipped',
+                        'delivered': 'Delivered',
+                        'cancelled': 'Cancelled'
+                    };
+                    
+                    const statusClass = {
+                        'processing': 'warning',
+                        'shipped': 'info',
+                        'delivered': 'success',
+                        'cancelled': 'danger'
+                    };
+                    
+                    trackingResult.innerHTML = `
+                        <div class="alert alert-success">
+                            <h5><i class="fas fa-box me-2"></i> Order Found: ${orderId}</h5>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Status:</strong> <span class="badge bg-${statusClass[order.status]}">${statuses[order.status]}</span></p>
+                                    <p><strong>Order Date:</strong> ${new Date(order.date).toLocaleDateString()}</p>
+                                    <p><strong>Total Amount:</strong> TZS ${order.total.toLocaleString()}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Payment Method:</strong> ${order.paymentMethod.toUpperCase()}</p>
+                                    <p><strong>Delivery Area:</strong> ${order.deliveryArea}</p>
+                                    ${order.estimatedDelivery ? `<p><strong>Estimated Delivery:</strong> ${new Date(order.estimatedDelivery).toLocaleDateString()}</p>` : ''}
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-phone me-1"></i> Call Support
+                                </button>
+                                <a href="https://wa.me/255767479501" class="btn btn-sm btn-outline-success ms-2" target="_blank">
+                                    <i class="fab fa-whatsapp me-1"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    trackingResult.innerHTML = `
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Order <strong>${orderId}</strong> not found. Please check your order number and try again.
+                        </div>
+                    `;
+                }
+            }, 1500);
+        });
+
+        // =====================
+        // EVENT LISTENERS
+        // =====================
+        cartBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            cartSidebar.classList.add('open');
+        });
+
+        closeCartBtn.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty! Add some products first.', 'error');
+                return;
+            }
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                showNotification('Please login to checkout!', 'error');
+                loginModal.show();
+                return;
+            }
+            
+            const selectedMethod = selectedPaymentMethod.value;
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const delivery = subtotal > 50000 ? 0 : 5000;
+            const total = subtotal + delivery;
+            
+            paymentModal.show();
+            document.getElementById('paymentProcessing').style.display = 'block';
+            document.getElementById('paymentSuccess').style.display = 'none';
+            document.getElementById('paymentFailed').style.display = 'none';
+            
+            setTimeout(() => {
+                const orderId = 'ORD-' + Date.now();
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.email === currentUser.email);
+                
+                const order = {
+                    id: orderId,
+                    userId: user ? user.id : 'guest',
+                    items: [...cart],
+                    subtotal: subtotal,
+                    delivery: delivery,
+                    total: total,
+                    paymentMethod: selectedMethod,
+                    status: 'processing',
+                    date: new Date().toISOString(),
+                    deliveryAddress: user ? user.address : 'N/A',
+                    deliveryArea: user ? user.area : 'N/A',
+                    estimatedDelivery: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString()
+                };
+                
+                let orders = JSON.parse(localStorage.getItem('orders')) || [];
+                orders.push(order);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                
+                // Update user's order count
+                if (user) {
+                    user.totalOrders = (user.totalOrders || 0) + 1;
+                    user.totalSpent = (user.totalSpent || 0) + total;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+                cartSidebar.classList.remove('open');
+                
+                document.getElementById('paymentProcessing').style.display = 'none';
+                document.getElementById('paymentSuccess').style.display = 'block';
+                document.getElementById('successOrderId').textContent = orderId;
+                document.getElementById('successOrderAmount').textContent = `TZS ${total.toLocaleString()}`;
+                
+                // Generate WhatsApp message
+                const whatsappMessage = `📦 NEW ORDER - ${orderId}%0A%0A` +
+                    `💰 Total: TZS ${total.toLocaleString()}%0A` +
+                    `💳 Payment: ${selectedMethod.toUpperCase()}%0A%0A` +
+                    `🛒 Items:%0A` +
+                    order.items.map(item => `• ${item.name} x${item.quantity} = TZS ${(item.price * item.quantity).toLocaleString()}`).join('%0A');
+                
+                setTimeout(() => {
+                    window.open(`https://wa.me/255767479501?text=${whatsappMessage}`, '_blank');
+                }, 3000);
+                
+                setTimeout(() => {
+                    paymentModal.hide();
+                    showNotification(`Order ${orderId} placed successfully!`, 'success');
+                }, 5000);
+                
+            }, 2000);
+        });
+
+        clearCartBtn.addEventListener('click', clearCart);
+
+        // Login/Register buttons
+        loginBtn?.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.show();
+        });
+
+        registerBtn?.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.show();
+        });
+
+        showRegister?.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.hide();
+            registerModal.show();
+        });
+
+        showLogin?.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.hide();
+            loginModal.show();
+        });
+
+        // Login form submission
+        loginForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                loginModal.hide();
+                checkUserStatus();
+                showNotification(`Welcome back, ${user.firstName || user.name}!`, 'success');
+                
+                // Redirect to dashboard if it exists
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                showNotification('Invalid email or password!', 'error');
+            }
+        });
+
+        // Register form submission
+        registerForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const firstName = document.getElementById('regFirstName').value;
+            const lastName = document.getElementById('regLastName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const address = document.getElementById('regAddress').value;
+            const area = document.getElementById('regArea').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.some(u => u.email === email)) {
+                showNotification('Email already registered!', 'error');
+                return;
+            }
+            
+            const user = {
+                id: Date.now(),
+                firstName: firstName,
+                lastName: lastName,
+                name: `${firstName} ${lastName}`,
+                email: email,
+                phone: phone,
+                address: address,
+                area: area,
+                password: password,
+                role: 'user',
+                createdAt: new Date().toISOString(),
+                totalOrders: 0,
+                totalSpent: 0
+            };
+            
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            
+            registerModal.hide();
+            checkUserStatus();
+            showNotification(`Account created successfully, ${firstName}! Welcome to Mayran Shop!`, 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        });
+
+        // Logout
+        logoutBtn?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('currentUser');
+            checkUserStatus();
+            showNotification('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+
+        // Newsletter subscription
+        document.getElementById('subscribeBtn')?.addEventListener('click', function() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                showNotification('Thank you for subscribing to our newsletter!', 'success');
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                showNotification('Please enter a valid email address', 'error');
+            }
+        });
+
+        // Initialize products if not exists
+        if (!localStorage.getItem('products')) {
+            localStorage.setItem('products', JSON.stringify(products));
+        }
+    </script>
+</body>
+</html>

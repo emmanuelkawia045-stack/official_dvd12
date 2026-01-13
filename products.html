@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Mayran Electronics Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --success-color: #2ecc71;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            background-color: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--secondary-color) !important;
+        }
+        
+        .navbar-brand span {
+            color: var(--primary-color);
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-color) !important;
+            margin: 0 10px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-color) !important;
+        }
+        
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 80px 0 50px;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 20px;
+            color: white;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .product-img img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            height: 50px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            color: #f39c12;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-add-to-cart {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-add-to-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+            color: white;
+        }
+        
+        .btn-view-details {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-view-details:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .category-filter {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .filter-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .filter-group {
+            margin-bottom: 25px;
+        }
+        
+        .filter-group h6 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .form-check {
+            margin-bottom: 10px;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .form-check-label {
+            cursor: pointer;
+        }
+        
+        .badge-category {
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-count {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        .price-range {
+            margin-top: 20px;
+        }
+        
+        .price-range-value {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer h5 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0 30px;
+            }
+            
+            .product-img {
+                height: 180px;
+            }
+            
+            .category-filter {
+                position: static;
+                margin-bottom: 30px;
+            }
+            
+            .navbar-nav {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .product-img {
+                height: 150px;
+            }
+            
+            .product-title {
+                font-size: 1rem;
+                height: 40px;
+            }
+            
+            .product-price {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bolt me-2"></i>MAYRAN<span>ELECTRONICS</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <div class="cart-icon me-3 position-relative">
+                        <a href="cart.html" class="text-dark">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </div>
+                    <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                    <a href="register.html" class="btn btn-primary" style="background: var(--secondary-color); border-color: var(--secondary-color);">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section for Products Page -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold mb-3">Discover Our Premium Electronics</h1>
+                    <p class="lead mb-4">Explore our wide range of smartphones, smartwatches, TVs, headphones and more. Find the perfect tech gadgets for your lifestyle.</p>
+                    <div class="search-box">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg" id="searchInput" placeholder="Search for products, brands or categories...">
+                            <button class="btn btn-primary btn-lg" type="button" id="searchButton" style="background: var(--secondary-color); border-color: var(--secondary-color);">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Electronics Collection" class="img-fluid rounded-3 shadow" style="max-height: 300px;">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <!-- Filter Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="category-filter">
+                        <h4 class="filter-title">Filter Products</h4>
+                        
+                        <div class="filter-group">
+                            <h6>Categories</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="smartphone" id="cat-smartphone">
+                                <label class="form-check-label" for="cat-smartphone">
+                                    Smartphones
+                                </label>
+                                <span class="badge bg-secondary float-end">24</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="smartwatch" id="cat-smartwatch">
+                                <label class="form-check-label" for="cat-smartwatch">
+                                    Smart Watches
+                                </label>
+                                <span class="badge bg-secondary float-end">18</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="tv" id="cat-tv">
+                                <label class="form-check-label" for="cat-tv">
+                                    Smart TVs
+                                </label>
+                                <span class="badge bg-secondary float-end">12</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="headphone" id="cat-headphone">
+                                <label class="form-check-label" for="cat-headphone">
+                                    Headphones
+                                </label>
+                                <span class="badge bg-secondary float-end">22</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="laptop" id="cat-laptop">
+                                <label class="form-check-label" for="cat-laptop">
+                                    Laptops & Tablets
+                                </label>
+                                <span class="badge bg-secondary float-end">15</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="audio" id="cat-audio">
+                                <label class="form-check-label" for="cat-audio">
+                                    Audio Systems
+                                </label>
+                                <span class="badge bg-secondary float-end">10</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="gaming" id="cat-gaming">
+                                <label class="form-check-label" for="cat-gaming">
+                                    Gaming
+                                </label>
+                                <span class="badge bg-secondary float-end">8</span>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="accessory" id="cat-accessory">
+                                <label class="form-check-label" for="cat-accessory">
+                                    Accessories
+                                </label>
+                                <span class="badge bg-secondary float-end">30</span>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h6>Brands</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="samsung" id="brand-samsung">
+                                <label class="form-check-label" for="brand-samsung">
+                                    Samsung
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="apple" id="brand-apple">
+                                <label class="form-check-label" for="brand-apple">
+                                    Apple
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="xiaomi" id="brand-xiaomi">
+                                <label class="form-check-label" for="brand-xiaomi">
+                                    Xiaomi
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="sony" id="brand-sony">
+                                <label class="form-check-label" for="brand-sony">
+                                    Sony
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="lg" id="brand-lg">
+                                <label class="form-check-label" for="brand-lg">
+                                    LG
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="huawei" id="brand-huawei">
+                                <label class="form-check-label" for="brand-huawei">
+                                    Huawei
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="jbl" id="brand-jbl">
+                                <label class="form-check-label" for="brand-jbl">
+                                    JBL
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h6>Price Range</h6>
+                            <input type="range" class="form-range" min="0" max="5000" step="50" id="priceRange">
+                            <div class="d-flex justify-content-between">
+                                <span>$<span id="minPrice">0</span></span>
+                                <span>$<span id="maxPrice">5000</span></span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100 mt-3" id="applyFilters" style="background: var(--secondary-color); border-color: var(--secondary-color);">
+                            Apply Filters
+                        </button>
+                        <button class="btn btn-outline-secondary w-100 mt-2" id="clearFilters">
+                            Clear All
+                        </button>
+                    </div>
+                    
+                    <!-- Categories Quick Links -->
+                    <div class="category-filter mt-4">
+                        <h4 class="filter-title">Shop by Category</h4>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="#smartphones" class="text-decoration-none">
+                                    <div class="category-card text-center p-3">
+                                        <div class="category-icon" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                                            <i class="fas fa-mobile-alt"></i>
+                                        </div>
+                                        <h6>Smartphones</h6>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#smartwatches" class="text-decoration-none">
+                                    <div class="category-card text-center p-3">
+                                        <div class="category-icon" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <h6>Smart Watches</h6>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#tvs" class="text-decoration-none">
+                                    <div class="category-card text-center p-3">
+                                        <div class="category-icon" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                                            <i class="fas fa-tv"></i>
+                                        </div>
+                                        <h6>Smart TVs</h6>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#headphones" class="text-decoration-none">
+                                    <div class="category-card text-center p-3">
+                                        <div class="category-icon" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                                            <i class="fas fa-headphones"></i>
+                                        </div>
+                                        <h6>Headphones</h6>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="section-title mb-0">All Products</h2>
+                        <div class="d-flex align-items-center">
+                            <span class="product-count me-3" id="productCount">Showing 0 products</span>
+                            <select class="form-select form-select-sm w-auto" id="sortBy">
+                                <option value="featured">Sort by: Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Products will be loaded here -->
+                    <div class="row g-4" id="allProducts">
+                        <!-- Products are dynamically loaded -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation" class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Mayran Electronics</h5>
+                    <p>Your trusted partner for premium electronics and gadgets. We offer the latest technology at competitive prices with excellent customer service.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#smartphones">Smartphones</a></li>
+                        <li><a href="#smartwatches">Smart Watches</a></li>
+                        <li><a href="#tvs">Smart TVs</a></li>
+                        <li><a href="#headphones">Headphones</a></li>
+                        <li><a href="#laptops">Laptops & Tablets</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Dar es Salaam, Tanzania</li>
+                        <li><i class="fas fa-phone me-2"></i> +255 123 456 789</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@mayran.co.tz</li>
+                        <li><i class="fas fa-clock me-2"></i> Mon-Sat: 9:00 - 19:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2023 Mayran Electronics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    
+    <!-- Main Script -->
+    <script>
+        // All products data
+        const allProducts = [
+            // SMARTWATCHES (18 products)
+            {
+                id: 1,
+                name: "Apple Watch Series 8 GPS",
+                category: "smartwatch",
+                brand: "apple",
+                price: 399,
+                image: "https://images.unsplash.com/photo-1579586337278-3f6a89f8b3c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.8,
+                description: "Advanced health monitoring, fitness tracking, and cellular connectivity."
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy Watch 5 Pro",
+                category: "smartwatch",
+                brand: "samsung",
+                price: 449,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "Rugged design with GPS, health monitoring and long battery life."
+            },
+            {
+                id: 3,
+                name: "Xiaomi Mi Band 7 Pro",
+                category: "smartwatch",
+                brand: "xiaomi",
+                price: 99,
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.3,
+                description: "Affordable fitness tracker with heart rate monitoring and sleep tracking."
+            },
+            {
+                id: 4,
+                name: "Garmin Fenix 7 Solar",
+                category: "smartwatch",
+                brand: "garmin",
+                price: 799,
+                image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "Multisport GPS watch with solar charging and advanced training metrics."
+            },
+            {
+                id: 5,
+                name: "Fitbit Versa 4",
+                category: "smartwatch",
+                brand: "fitbit",
+                price: 229,
+                image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.4,
+                description: "Fitness-focused smartwatch with built-in GPS and 24/7 heart rate."
+            },
+            {
+                id: 6,
+                name: "Huawei Watch GT 3 Pro",
+                category: "smartwatch",
+                brand: "huawei",
+                price: 349,
+                image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.5,
+                description: "Premium design with two-week battery life and health monitoring."
+            },
+            
+            // SMART TVs (12 products)
+            {
+                id: 7,
+                name: "Samsung 65\" 4K QLED Smart TV",
+                category: "tv",
+                brand: "samsung",
+                price: 1199,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "Quantum Dot technology with Object Tracking Sound and Alexa built-in."
+            },
+            {
+                id: 8,
+                name: "LG 55\" OLED evo C2 Series",
+                category: "tv",
+                brand: "lg",
+                price: 1499,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.9,
+                description: "Self-lit OLED pixels with Dolby Vision IQ and Dolby Atmos."
+            },
+            {
+                id: 9,
+                name: "Sony 75\" 4K Ultra HD LED TV",
+                category: "tv",
+                brand: "sony",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "TRILUMINOS Pro with Google TV and Acoustic Surface Audio+."
+            },
+            {
+                id: 10,
+                name: "TCL 50\" 4K QLED Google TV",
+                category: "tv",
+                brand: "tcl",
+                price: 449,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.3,
+                description: "Quantum Dot technology with Dolby Vision and Hands-Free Voice Control."
+            },
+            
+            // SMARTPHONES (24 products)
+            {
+                id: 11,
+                name: "iPhone 14 Pro Max 256GB",
+                category: "smartphone",
+                brand: "apple",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.8,
+                description: "Dynamic Island, 48MP camera, A16 Bionic chip, and Emergency SOS."
+            },
+            {
+                id: 12,
+                name: "Samsung Galaxy S23 Ultra",
+                category: "smartphone",
+                brand: "samsung",
+                price: 1199,
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "200MP camera, S Pen, Snapdragon 8 Gen 2, and 5000mAh battery."
+            },
+            {
+                id: 13,
+                name: "Xiaomi 13 Pro 5G",
+                category: "smartphone",
+                brand: "xiaomi",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.5,
+                description: "Leica co-engineered camera, Snapdragon 8 Gen 2, 120W fast charging."
+            },
+            {
+                id: 14,
+                name: "Google Pixel 7 Pro",
+                category: "smartphone",
+                brand: "google",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "Tensor G2 chip, Super Res Zoom, and Magic Eraser photo editing."
+            },
+            {
+                id: 15,
+                name: "OnePlus 11 5G",
+                category: "smartphone",
+                brand: "oneplus",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.4,
+                description: "Hasselblad camera, 100W fast charging, Snapdragon 8 Gen 2."
+            },
+            {
+                id: 16,
+                name: "Huawei P60 Pro",
+                category: "smartphone",
+                brand: "huawei",
+                price: 1099,
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.5,
+                description: "Ultra Lighting XMAGE camera, Kunlun Glass, and satellite messaging."
+            },
+            {
+                id: 17,
+                name: "Samsung Galaxy Z Fold 4",
+                category: "smartphone",
+                brand: "samsung",
+                price: 1799,
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "Foldable display, S Pen support, and multitasking capabilities."
+            },
+            
+            // HEADPHONES (22 products)
+            {
+                id: 18,
+                name: "Sony WH-1000XM5",
+                category: "headphone",
+                brand: "sony",
+                price: 399,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w-800&q=80",
+                rating: 4.8,
+                description: "Industry-leading noise cancellation with 30-hour battery life."
+            },
+            {
+                id: 19,
+                name: "Apple AirPods Max",
+                category: "headphone",
+                brand: "apple",
+                price: 549,
+                image: "https://images.unsplash.com/photo-1585298723688-df1d0c0d0a38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "Over-ear headphones with Active Noise Cancellation and spatial audio."
+            },
+            {
+                id: 20,
+                name: "Bose QuietComfort 45",
+                category: "headphone",
+                brand: "bose",
+                price: 329,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "World-class noise cancellation with clear, balanced audio."
+            },
+            {
+                id: 21,
+                name: "JBL Quantum 910 Wireless",
+                category: "headphone",
+                brand: "jbl",
+                price: 299,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.4,
+                description: "Wireless gaming headphones with head tracking and ANC."
+            },
+            {
+                id: 22,
+                name: "Sennheiser Momentum 4 Wireless",
+                category: "headphone",
+                brand: "sennheiser",
+                price: 349,
+                image: "https://images.unsplash.com/photo-1585298723688-df1d0c0d0a38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "60-hour battery life with Adaptive Noise Cancellation."
+            },
+            {
+                id: 23,
+                name: "Beats Studio Pro",
+                category: "headphone",
+                brand: "beats",
+                price: 349,
+                image: "https://images.unsplash.com/photo-1585298723688-df1d0c0d0a38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.5,
+                description: "Active Noise Cancelling with Spatial Audio and Class 1 Bluetooth."
+            },
+            
+            // LAPTOPS & TABLETS (15 products)
+            {
+                id: 24,
+                name: "MacBook Pro 16\" M2 Max",
+                category: "laptop",
+                brand: "apple",
+                price: 3499,
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.9,
+                description: "M2 Max chip, 32GB RAM, 1TB SSD, Liquid Retina XDR display."
+            },
+            {
+                id: 25,
+                name: "Samsung Galaxy Tab S9 Ultra",
+                category: "laptop",
+                brand: "samsung",
+                price: 1199,
+                image: "https://images.unsplash.com/photo-1546054451-aa28416bded1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "14.6\" Dynamic AMOLED 2X, S Pen included, Snapdragon 8 Gen 2."
+            },
+            {
+                id: 26,
+                name: "Dell XPS 15 9530",
+                category: "laptop",
+                brand: "dell",
+                price: 1899,
+                image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "Intel Core i9, RTX 4070, 32GB RAM, 1TB SSD, OLED display."
+            },
+            {
+                id: 27,
+                name: "Microsoft Surface Pro 9",
+                category: "laptop",
+                brand: "microsoft",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1546054451-aa28416bded1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.5,
+                description: "2-in-1 laptop with Intel Core i7, 16GB RAM, and 256GB SSD."
+            },
+            {
+                id: 28,
+                name: "Lenovo Yoga 9i Gen 8",
+                category: "laptop",
+                brand: "lenovo",
+                price: 1499,
+                image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "14\" 2-in-1 laptop with rotating soundbar and OLED display."
+            },
+            
+            // AUDIO SYSTEMS (10 products)
+            {
+                id: 29,
+                name: "Sonos Arc Soundbar",
+                category: "audio",
+                brand: "sonos",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "Premium soundbar with Dolby Atmos and voice control."
+            },
+            {
+                id: 30,
+                name: "JBL PartyBox 310",
+                category: "audio",
+                brand: "jbl",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.6,
+                description: "Portable party speaker with light show and 18-hour battery."
+            },
+            
+            // GAMING (8 products)
+            {
+                id: 31,
+                name: "PlayStation 5 Console",
+                category: "gaming",
+                brand: "sony",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.8,
+                description: "Next-gen gaming console with ultra-high speed SSD."
+            },
+            {
+                id: 32,
+                name: "Xbox Series X",
+                category: "gaming",
+                brand: "microsoft",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "Most powerful Xbox with 4K gaming and 120 FPS."
+            },
+            
+            // ACCESSORIES (30 products)
+            {
+                id: 33,
+                name: "Apple MagSafe Charger",
+                category: "accessory",
+                brand: "apple",
+                price: 39,
+                image: "https://images.unsplash.com/photo-1600003263720-95b45a4035d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.4,
+                description: "Magnetic wireless charger for iPhone 12 and later."
+            },
+            {
+                id: 34,
+                name: "Samsung 25W Super Fast Charger",
+                category: "accessory",
+                brand: "samsung",
+                price: 29,
+                image: "https://images.unsplash.com/photo-1600003263720-95b45a4035d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.3,
+                description: "Compact fast charger with USB-C cable."
+            },
+            {
+                id: 35,
+                name: "Anker PowerCore 26800mAh",
+                category: "accessory",
+                brand: "anker",
+                price: 69,
+                image: "https://images.unsplash.com/photo-1600003263720-95b45a4035d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                rating: 4.7,
+                description: "High-capacity portable charger with 3 USB ports."
+            }
+            // Note: Additional products would continue here to reach the counts mentioned
+        ];
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load all products initially
+            displayProducts(allProducts);
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Setup event listeners for filters
+            setupFilters();
+            
+            // Setup search functionality
+            setupSearch();
+            
+            // Setup sorting
+            setupSorting();
+            
+            // Setup price range display
+            setupPriceRange();
+        });
+        
+        // Display products in the grid
+        function displayProducts(products) {
+            const productsContainer = document.getElementById('allProducts');
+            const productCount = document.getElementById('productCount');
+            
+            if (products.length === 0) {
+                productsContainer.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h4>No products found</h4>
+                        <p class="text-muted">Try adjusting your filters or search terms</p>
+                        <button class="btn btn-primary mt-2" id="resetFiltersBtn" style="background: var(--secondary-color); border-color: var(--secondary-color);">
+                            Reset All Filters
+                        </button>
+                    </div>
+                `;
+                
+                // Add event listener to reset button
+                document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+            } else {
+                let productsHTML = '';
+                
+                products.forEach(product => {
+                    const stars = getStarRating(product.rating);
+                    
+                    productsHTML += `
+                        <div class="col-lg-4 col-md-6">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <img src="${product.image}" alt="${product.name}">
+                                </div>
+                                <div class="product-info">
+                                    <span class="badge-category mb-2">${product.category.toUpperCase()}</span>
+                                    <h5 class="product-title">${product.name}</h5>
+                                    <div class="product-rating">
+                                        ${stars}
+                                        <span class="ms-1">(${product.rating})</span>
+                                    </div>
+                                    <p class="product-price">$${product.price}</p>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn-add-to-cart" onclick="addToCart(${product.id})">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                        <button class="btn-view-details" onclick="viewProductDetails(${product.id})">
+                                            <i class="fas fa-eye me-2"></i>View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                productsContainer.innerHTML = productsHTML;
+            }
+            
+            productCount.textContent = `Showing ${products.length} products`;
+        }
+        
+        // Get star rating HTML
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        
+        // Add product to cart
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Show confirmation
+            showNotification(`${product.name} added to cart!`);
+        }
+        
+        // View product details
+        function viewProductDetails(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            // In a real application, this would navigate to a product details page
+            // For now, show a modal or alert
+            const modalHTML = `
+                <div class="modal fade" id="productModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">${product.name}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <img src="${product.image}" class="img-fluid rounded" alt="${product.name}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Category:</strong> ${product.category}</p>
+                                        <p><strong>Brand:</strong> ${product.brand}</p>
+                                        <p><strong>Price:</strong> $${product.price}</p>
+                                        <p><strong>Rating:</strong> ${product.rating}/5</p>
+                                        <p>${product.description}</p>
+                                        <button class="btn btn-primary w-100 mt-3" onclick="addToCart(${product.id});" style="background: var(--secondary-color); border-color: var(--secondary-color);">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing modal if any
+            const existingModal = document.getElementById('productModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // Add new modal to body
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Show the modal
+            const modal = new bootstrap.Modal(document.getElementById('productModal'));
+            modal.show();
+        }
+        
+        // Setup filter functionality
+        function setupFilters() {
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            const clearFiltersBtn = document.getElementById('clearFilters');
+            
+            applyFiltersBtn.addEventListener('click', applyFilters);
+            clearFiltersBtn.addEventListener('click', resetFilters);
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            // Get selected categories
+            const selectedCategories = [];
+            document.querySelectorAll('input[type="checkbox"][value]:checked').forEach(checkbox => {
+                if (checkbox.id.startsWith('cat-')) {
+                    selectedCategories.push(checkbox.value);
+                }
+            });
+            
+            // Get selected brands
+            const selectedBrands = [];
+            document.querySelectorAll('input[type="checkbox"][value]:checked').forEach(checkbox => {
+                if (checkbox.id.startsWith('brand-')) {
+                    selectedBrands.push(checkbox.value);
+                }
+            });
+            
+            // Get price range
+            const priceRange = document.getElementById('priceRange');
+            const maxPrice = parseInt(priceRange.value);
+            
+            // Filter products
+            let filteredProducts = allProducts;
+            
+            // Filter by category
+            if (selectedCategories.length > 0) {
+                filteredProducts = filteredProducts.filter(product => 
+                    selectedCategories.includes(product.category)
+                );
+            }
+            
+            // Filter by brand
+            if (selectedBrands.length > 0) {
+                filteredProducts = filteredProducts.filter(product => 
+                    selectedBrands.includes(product.brand)
+                );
+            }
+            
+            // Filter by price
+            filteredProducts = filteredProducts.filter(product => 
+                product.price <= maxPrice
+            );
+            
+            // Display filtered products
+            displayProducts(filteredProducts);
+        }
+        
+        // Reset all filters
+        function resetFilters() {
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset price range
+            const priceRange = document.getElementById('priceRange');
+            priceRange.value = 5000;
+            document.getElementById('maxPrice').textContent = '5000';
+            
+            // Reset sort dropdown
+            document.getElementById('sortBy').value = 'featured';
+            
+            // Clear search
+            document.getElementById('searchInput').value = '';
+            
+            // Display all products
+            displayProducts(allProducts);
+        }
+        
+        // Setup search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+        
+        // Perform search
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                displayProducts(allProducts);
+                return;
+            }
+            
+            const filteredProducts = allProducts.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm) ||
+                product.brand.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm)
+            );
+            
+            displayProducts(filteredProducts);
+        }
+        
+        // Setup sorting
+        function setupSorting() {
+            const sortSelect = document.getElementById('sortBy');
+            sortSelect.addEventListener('change', applySorting);
+        }
+        
+        // Apply sorting
+        function applySorting() {
+            const sortValue = document.getElementById('sortBy').value;
+            let sortedProducts = [...allProducts];
+            
+            switch(sortValue) {
+                case 'price-low':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'name-desc':
+                    sortedProducts.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+                case 'rating':
+                    sortedProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    // Assuming newer products have higher IDs
+                    sortedProducts.sort((a, b) => b.id - a.id);
+                    break;
+                default:
+                    // 'featured' - no sorting
+                    break;
+            }
+            
+            displayProducts(sortedProducts);
+        }
+        
+        // Setup price range display
+        function setupPriceRange() {
+            const priceRange = document.getElementById('priceRange');
+            const maxPriceDisplay = document.getElementById('maxPrice');
+            
+            priceRange.addEventListener('input', function() {
+                maxPriceDisplay.textContent = this.value;
+            });
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'position-fixed bottom-0 end-0 p-3';
+            notification.style.zIndex = '1050';
+            
+            notification.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-header" style="background: var(--success-color); color: white;">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong class="me-auto">Success</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            // Add to body
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

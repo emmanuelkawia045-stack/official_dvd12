@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | System Yetu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --gray-color: #7f8c8d;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+        }
+        
+        .navbar-custom {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 0 0 20px 20px;
+            padding: 15px 0;
+        }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .welcome-card {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .welcome-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -30%;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary-color);
+            position: relative;
+        }
+        
+        .section-title i {
+            color: var(--secondary-color);
+        }
+        
+        .stat-box {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+            height: 100%;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+        
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: white;
+        }
+        
+        .stat-content h5 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+        
+        .stat-content p {
+            margin: 8px 0 0;
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        .session-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--success-color);
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+        }
+        
+        .session-item:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left-color: var(--secondary-color);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+            color: white;
+        }
+        
+        .btn-secondary-custom {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary-custom:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.1);
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .order-card {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .order-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .order-id {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .stat-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .stat-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+                width: 60px;
+                height: 60px;
+                font-size: 1.7rem;
+            }
+            
+            .stat-content h5 {
+                font-size: 1.7rem;
+            }
+            
+            .session-item .d-flex {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .session-item div:last-child {
+                margin-top: 8px;
+                font-size: 0.85rem;
+            }
+            
+            .dashboard-card {
+                padding: 20px;
+            }
+            
+            .welcome-card {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .dashboard-card {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .stat-box {
+                padding: 15px;
+            }
+            
+            .stat-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+            
+            .stat-content h5 {
+                font-size: 1.5rem;
+            }
+            
+            .welcome-card h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#" style="color: var(--secondary-color);">
+                <i class="fas fa-store me-2"></i>SHOP<span style="color: var(--primary-color);">YETU</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <div class="me-3 d-none d-md-block">
+                    <span id="currentDateTime" class="text-muted"></span>
+                </div>
+                <button class="btn btn-primary-custom" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-2"></i>Toka
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Welcome Section with Back Button -->
+        <div class="welcome-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <button class="btn btn-secondary-custom mb-3 mb-md-0" onclick="goBack()">
+                        <i class="fas fa-arrow-left me-2"></i>Rudi Nyuma
+                    </button>
+                    <h1 class="mb-2">Karibu <span id="userName"></span>!</h1>
+                    <p class="mb-0 opacity-75">Hapa ndipo unaweza kudhibiti akaunti yako na kufuatilia shughuli zako</p>
+                </div>
+                <div class="text-center mt-3 mt-md-0">
+                    <img src="https://ui-avatars.com/api/?name=User&background=e74c3c&color=fff&size=80" 
+                         alt="User Avatar" class="user-avatar">
+                    <p class="mt-2 mb-0 fw-bold" id="userEmail"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Account Summary -->
+        <div class="dashboard-card">
+            <h4 class="section-title">
+                <i class="fas fa-user-circle me-2"></i>Taarifa za Akaunti Yako
+            </h4>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h5 id="userOrderCount">0</h5>
+                            <p class="text-muted">Jumla ya Oda</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h5 id="activeOrders">0</h5>
+                            <p class="text-muted">Oda Zinazoendelea</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h5 id="memberSince">-</h5>
+                            <p class="text-muted">Mwanachama Tangu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Orders Section -->
+        <div class="dashboard-card">
+            <h4 class="section-title">
+                <i class="fas fa-shopping-bag me-2"></i>Oda Zako za Hivi Karibuni
+            </h4>
+            
+            <div id="recentOrders">
+                <!-- Orders will be dynamically loaded here -->
+                <div class="text-center py-5">
+                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">Huna oda bado</h5>
+                    <p class="text-muted">Oda yako ya kwanza itaonekana hapa</p>
+                    <button class="btn btn-primary-custom mt-2" onclick="window.location.href='index.html'">
+                        <i class="fas fa-shopping-cart me-2"></i>Nunua Sasa
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Activity Tracking Section -->
+        <div class="dashboard-card">
+            <h4 class="section-title">
+                <i class="fas fa-chart-line me-2"></i>Takwimu za Shughuli Zako
+            </h4>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h5 id="totalTimeSpent">0 min</h5>
+                            <p class="text-muted">Muda Wote Naktandiko</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h5 id="loginCount">0</h5>
+                            <p class="text-muted">Jumla ya Kuingia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h5 id="lastLoginTime">Kamwe</h5>
+                            <p class="text-muted">Kuingia Mwisho</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h6 class="section-title" style="font-size: 1.2rem; border-bottom: 2px solid #e74c3c;">
+                    <i class="fas fa-list me-2"></i>Vikundi Vya Hivi Karibuni
+                </h6>
+                <div id="sessionHistory" class="mt-3">
+                    <!-- Sessions will be listed here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="dashboard-card">
+            <h4 class="section-title">
+                <i class="fas fa-bolt me-2"></i>Vitendo Vya Haraka
+            </h4>
+            
+            <div class="row mt-3">
+                <div class="col-md-3 col-6 mb-3">
+                    <button class="btn btn-secondary-custom w-100 py-3" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home fa-2x mb-2"></i><br>
+                        Nyumbani
+                    </button>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <button class="btn btn-secondary-custom w-100 py-3" onclick="window.location.href='index.html#products'">
+                        <i class="fas fa-shopping-cart fa-2x mb-2"></i><br>
+                        Nunua
+                    </button>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <button class="btn btn-secondary-custom w-100 py-3" onclick="showOrderHistory()">
+                        <i class="fas fa-history fa-2x mb-2"></i><br>
+                    Historia Oda
+                    </button>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <button class="btn btn-secondary-custom w-100 py-3" onclick="showProfile()">
+                        <i class="fas fa-user-cog fa-2x mb-2"></i><br>
+                    Badilisha Profaili
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Display user info
+            document.getElementById('userName').textContent = currentUser.name || "Mteja";
+            document.getElementById('userEmail').textContent = currentUser.email || "Hakuna Barua Pepe";
+            
+            // Update current date and time
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            
+            // Initialize user activity tracking
+            trackUserActivity(currentUser.id);
+            
+            // Load user activity stats
+            loadUserActivityStats(currentUser.id);
+            
+            // Load user orders
+            loadUserOrders(currentUser.id);
+            
+            // Load user account summary
+            loadUserAccountSummary(currentUser.id);
+        });
+        
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('sw-TZ', options);
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        function logout() {
+            // Save current session before logout
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                saveCurrentSession(currentUser.id);
+            }
+            
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function trackUserActivity(userId) {
+            let userActivities = JSON.parse(localStorage.getItem('userActivities')) || {};
+            
+            if (!userActivities[userId]) {
+                userActivities[userId] = {
+                    loginCount: 0,
+                    totalTimeSpent: 0,
+                    lastLogin: null,
+                    currentSession: null,
+                    sessions: [],
+                    memberSince: new Date().toISOString()
+                };
+            }
+            
+            // Start new session
+            const sessionStart = Date.now();
+            userActivities[userId].loginCount++;
+            userActivities[userId].lastLogin = new Date().toISOString();
+            userActivities[userId].currentSession = sessionStart;
+            
+            localStorage.setItem('userActivities', JSON.stringify(userActivities));
+            
+            // Track time spent on page
+            let activeTime = 0;
+            let lastActive = Date.now();
+            
+            const activityEvents = ['mousemove', 'keypress', 'click', 'scroll', 'touchstart'];
+            
+            activityEvents.forEach(event => {
+                document.addEventListener(event, function() {
+                    lastActive = Date.now();
+                });
+            });
+            
+            // Update active time every minute
+            const activityInterval = setInterval(() => {
+                const now = Date.now();
+                const timeSinceLastActive = now - lastActive;
+                
+                // Only count time if user was active in last 2 minutes
+                if (timeSinceLastActive < 2 * 60 * 1000) {
+                    activeTime += 60000; // Add 1 minute
+                    
+                    // Update local storage
+                    let activities = JSON.parse(localStorage.getItem('userActivities'));
+                    if (activities && activities[userId]) {
+                        activities[userId].totalTimeSpent = (activities[userId].totalTimeSpent || 0) + 60000;
+                        localStorage.setItem('userActivities', JSON.stringify(activities));
+                    }
+                    
+                    // Update display
+                    loadUserActivityStats(userId);
+                }
+            }, 60000); // Check every minute
+            
+            // Save session when leaving page
+            window.addEventListener('beforeunload', function() {
+                saveCurrentSession(userId);
+                clearInterval(activityInterval);
+            });
+        }
+        
+        function saveCurrentSession(userId) {
+            let activities = JSON.parse(localStorage.getItem('userActivities'));
+            if (activities && activities[userId] && activities[userId].currentSession) {
+                const sessionDuration = Date.now() - activities[userId].currentSession;
+                
+                activities[userId].sessions = activities[userId].sessions || [];
+                activities[userId].sessions.push({
+                    loginTime: new Date(activities[userId].currentSession).toISOString(),
+                    logoutTime: new Date().toISOString(),
+                    duration: sessionDuration
+                });
+                
+                // Keep only last 20 sessions
+                if (activities[userId].sessions.length > 20) {
+                    activities[userId].sessions = activities[userId].sessions.slice(-20);
+                }
+                
+                activities[userId].totalTimeSpent = (activities[userId].totalTimeSpent || 0) + sessionDuration;
+                activities[userId].currentSession = null;
+                
+                localStorage.setItem('userActivities', JSON.stringify(activities));
+            }
+        }
+        
+        function loadUserActivityStats(userId) {
+            const activities = JSON.parse(localStorage.getItem('userActivities')) || {};
+            const userActivity = activities[userId];
+            
+            if (!userActivity) return;
+            
+            // Update display
+            document.getElementById('totalTimeSpent').textContent = 
+                formatTime(userActivity.totalTimeSpent || 0);
+            
+            document.getElementById('loginCount').textContent = 
+                userActivity.loginCount || 0;
+            
+            document.getElementById('lastLoginTime').textContent = 
+                userActivity.lastLogin ? 
+                new Date(userActivity.lastLogin).toLocaleDateString('sw-TZ', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }) : 
+                'Kamwe';
+            
+            // Display session history
+            const sessionHistory = document.getElementById('sessionHistory');
+            if (userActivity.sessions && userActivity.sessions.length > 0) {
+                let sessionsHTML = '';
+                userActivity.sessions.slice(-5).reverse().forEach((session, index) => {
+                    sessionsHTML += `
+                        <div class="session-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div style="font-weight: 500; color: var(--dark-color); font-size: 0.95rem;">
+                                    <i class="fas fa-sign-in-alt me-2" style="color: var(--success-color); font-size: 1.1rem;"></i>
+                                    ${new Date(session.loginTime).toLocaleDateString('sw-TZ', { 
+                                        month: 'short', 
+                                        day: 'numeric',
+                                        hour: '2-digit',
+                                        minute: '2-digit'
+                                    })}
+                                </div>
+                                <div style="color: var(--gray-color); font-size: 0.9rem; font-weight: 600;">
+                                    <i class="fas fa-clock me-1" style="color: var(--secondary-color);"></i>
+                                    ${formatTime(session.duration)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                sessionHistory.innerHTML = sessionsHTML;
+            } else {
+                sessionHistory.innerHTML = `
+                    <div class="text-center py-3">
+                        <i class="fas fa-history fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">Hakuna historia ya vikundi bado</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function loadUserOrders(userId) {
+            // Get user orders from localStorage
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const userOrders = orders.filter(order => order.userId === userId);
+            
+            const recentOrdersDiv = document.getElementById('recentOrders');
+            
+            if (userOrders.length > 0) {
+                // Sort orders by date (newest first)
+                userOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                let ordersHTML = '';
+                // Show only recent 3 orders
+                userOrders.slice(0, 3).forEach(order => {
+                    const orderDate = new Date(order.date).toLocaleDateString('sw-TZ', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    
+                    const statusClass = getStatusClass(order.status);
+                    
+                    ordersHTML += `
+                        <div class="order-card mb-3">
+                            <div class="p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <span class="order-id">#${order.orderId}</span>
+                                        <span class="order-status ${statusClass} ms-2">${order.status}</span>
+                                    </div>
+                                    <div class="text-muted small">${orderDate}</div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">${order.itemCount} Bidhaa</h6>
+                                        <p class="mb-0 text-muted small">Jumla: TSh ${formatNumber(order.totalAmount)}</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewOrderDetails('${order.orderId}')">
+                                            <i class="fas fa-eye me-1"></i>Angalia
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                // Add view all orders button if there are more than 3 orders
+                if (userOrders.length > 3) {
+                    ordersHTML += `
+                        <div class="text-center mt-3">
+                            <button class="btn btn-primary-custom" onclick="showOrderHistory()">
+                                <i class="fas fa-list me-2"></i>Ona Oda Zote (${userOrders.length})
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                recentOrdersDiv.innerHTML = ordersHTML;
+            }
+        }
+        
+        function loadUserAccountSummary(userId) {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const userOrders = orders.filter(order => order.userId === userId);
+            
+            // Update order count
+            document.getElementById('userOrderCount').textContent = userOrders.length;
+            
+            // Count active orders (pending or processing)
+            const activeOrders = userOrders.filter(order => 
+                order.status === 'Inasubiri' || order.status === 'Inaendelea'
+            ).length;
+            document.getElementById('activeOrders').textContent = activeOrders;
+            
+            // Get member since date
+            const activities = JSON.parse(localStorage.getItem('userActivities')) || {};
+            const userActivity = activities[userId];
+            
+            if (userActivity && userActivity.memberSince) {
+                const memberSince = new Date(userActivity.memberSince);
+                const formattedDate = memberSince.toLocaleDateString('sw-TZ', {
+                    year: 'numeric',
+                    month: 'short'
+                });
+                document.getElementById('memberSince').textContent = formattedDate;
+            }
+        }
+        
+        function getStatusClass(status) {
+            switch(status) {
+                case 'Imekamilika': return 'status-completed';
+                case 'Inasubiri': return 'status-pending';
+                case 'Inaendelea': return 'status-processing';
+                default: return 'status-pending';
+            }
+        }
+        
+        function formatTime(milliseconds) {
+            const seconds = Math.floor(milliseconds / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            
+            if (days > 0) {
+                return `${days} siku ${hours % 24} saa`;
+            } else if (hours > 0) {
+                return `${hours} saa ${minutes % 60} dak`;
+            } else if (minutes > 0) {
+                return `${minutes} dakika`;
+            } else {
+                return `${seconds} sekunde`;
+            }
+        }
+        
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        
+        function viewOrderDetails(orderId) {
+            alert(`Utazame maelezo ya oda #${orderId}\n(Kazi hii itakamilishwa)`);
+            // You can implement a modal or separate page for order details
+        }
+        
+        function showOrderHistory() {
+            alert("Historia kamili ya oda itaonyeshwa hapa\n(Kazi hii itakamilishwa)");
+            // You can implement a full order history view
+        }
+        
+        function showProfile() {
+            alert("Ukurasa wa kusasisha profaili utafunguliwa\n(Kazi hii itakamilishwa)");
+            // You can implement a profile edit page
+        }
+    </script>
+</body>
+</html>
